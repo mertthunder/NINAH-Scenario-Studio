@@ -1,0 +1,73 @@
+{
+  "characters": [
+    {
+      "id": "michael",
+      "displayName": "Michael Scott",
+      "genderPool": "male",
+      "bio": "Self-proclaimed World's Best Boss stranded outside in a rumpled suit with a novelty coffee mug. Over-eager and awkward if Human; eerily corporate and rehearsed if a Visitor.",
+      "art": {
+        "sitSprite": "art/sit_michael.png",
+        "talkPortrait": "art/talk_michael.png",
+        "corpseSprite": "art/corpse_michael.png"
+      },
+      "placement": {
+        "togetherRoom": "BigRoom",
+        "splitRoom": "Office",
+        "zOrder": 2,
+        "aliveAnchor": { "minX": 0.50, "minY": 0.04, "maxX": 0.84, "maxY": 0.67 },
+        "deadAnchor": { "minX": 0.50, "minY": 0.03, "maxX": 0.87, "maxY": 0.64 }
+      },
+      "signs": {
+        "eye": { "humanSource": "vanilla_male", "visitorSource": "vanilla_male" },
+        "teeth": { "humanSource": "vanilla_male", "visitorSource": "vanilla_male" },
+        "hands": { "humanSource": "vanilla_male", "visitorSource": "vanilla_male" },
+        "armpit": { "humanSource": "vanilla_male", "visitorSource": "vanilla_male" },
+        "ear": { "humanSource": "vanilla_male", "visitorSource": "vanilla_male" },
+        "auraPhoto": { "humanSource": "vanilla_male", "visitorSource": "vanilla_male" }
+      },
+      "roomGraphId": "room_michael",
+      "inspectionReactions": {
+        "Teeth": {
+          "en": "Pretty great, right? Milk and sugar every morning—wait, mostly sugar.",
+          "tr": "Fena değil di mi? Her sabah sütlü şekerli kahve—gerçi daha çok şeker."
+        },
+        "Eye": {
+          "en": "Whoa, intense eye contact. Are we bonding right now? I feel like we're bonding.",
+          "tr": "Vay, derin göz teması. Şu an bağ mı kuruyoruz? Bence bağ kuruyoruz."
+        },
+        "Hands": {
+          "en": "Soft executive hands. Never did manual labor once in Scranton.",
+          "tr": "Yumuşacık yönetici elleri. Scranton'da bir gün bile ağır iş yapmadım."
+        },
+        "Armpit": {
+          "en": "Okay, HR would definitely have a problem with this—Toby would love it though.",
+          "tr": "Tamam, İK buna kesin kızardı—gerçi Toby bayılırdı."
+        },
+        "Ear": {
+          "en": "Hear anything in there? Just pure leadership.",
+          "tr": "İçeride bir şey duydun mu? Sadece saf liderlik."
+        },
+        "AuraPhoto": {
+          "en": "Ooh, Polaroid! Do I look charismatic? Tell me I look charismatic.",
+          "tr": "Ooo Polaroid! Karizmatik çıkmış mıyım? Karizmatik çıktığımı söyle."
+        }
+      }
+    }
+  ],
+  "combinations": [
+    {
+      "bitmask": 0,
+      "code": "H",
+      "name": "World's Best Guest (Human)",
+      "weight": 1,
+      "notes": "Awkward, overly friendly, tells terrible jokes, panics when suspected."
+    },
+    {
+      "bitmask": 1,
+      "code": "V",
+      "name": "Regional Mimic (Visitor)",
+      "weight": 1,
+      "notes": "Subtle corporate-robotic slip-ups, overly calm under accusation, misses jokes."
+    }
+  ]
+}

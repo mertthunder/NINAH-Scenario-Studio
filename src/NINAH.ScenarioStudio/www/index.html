@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NINAH Scenario Studio — by mrt</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title">NINAH SCENARIO STUDIO</div>
+        <div class="brand-sub">Open-Source Mod Kit · by mrt</div>
+      </div>
+    </div>
+
+    <div class="pack-switcher">
+      <select id="knownPackSelect" title="Switch loaded scenario pack"></select>
+      <button id="btnNewPack" class="btn">+ New</button>
+      <button id="btnOpenPack" class="btn">Open Folder</button>
+      <button id="btnSavePack" class="btn btn-primary">Save Pack</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btnValidate" class="pill pill-ok" title="Click to inspect pack validation issues">0 issues</button>
+      <button id="btnExportZip" class="btn">Export .ninahpack</button>
+      <button id="btnInstallGame" class="btn btn-accent">Install to Game</button>
+      <button id="btnOpenExplorer" class="btn" title="Open pack folder in Explorer">Folder</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="pathways">1. Pathways Graph</button>
+    <button class="tab" data-tab="audio">2. Muffled Door Audio Lab</button>
+    <button class="tab" data-tab="stage">3. Room &amp; Door Stage Placer</button>
+    <button class="tab" data-tab="cast">4. Cast, Combos &amp; Signs</button>
+    <button class="tab" data-tab="playtest">5. Live Playtest Simulator</button>
+    <div class="tabs-spacer"></div>
+    <label class="lang-toggle">
+      <span>Preview Lang:</span>
+      <select id="langSelect"></select>
+      <button id="btnManageLangs" class="btn btn-primary" title="Add or remove pack languages">+ Languages</button>
+    </label>
+  </nav>
+
+  <main class="workspace">
+    <!-- TAB 1: PATHWAYS GRAPH -->
+    <section id="tab-pathways" class="tab-panel active">
+      <div class="graph-toolbar">
+        <div class="toolbar-group">
+          <label>Graph:</label>
+          <select id="graphSelect"></select>
+          <button id="btnAddNode" class="btn btn-primary">+ Add Node</button>
+          <button id="btnAutoLayout" class="btn">Auto-Layout</button>
+          <button id="btnCenterGraph" class="btn">Fit View</button>
+        </div>
+        <div class="toolbar-group combo-sim">
+          <span class="badge-live">PATHWAY HIGHLIGHTER</span>
+          <label>Combo:</label>
+          <select id="simComboSelect"></select>
+          <label>Tension:</label>
+          <input id="simTensionRange" type="range" min="0" max="3" value="0" />
+          <span id="simTensionVal" class="mono">0</span>
+        </div>
+      </div>
+
+      <div class="graph-split">
+        <div id="graphViewport" class="graph-viewport">
+          <div id="graphWorld" class="graph-world">
+            <svg id="graphEdges" class="graph-edges"></svg>
+            <div id="graphNodes" class="graph-nodes"></div>
+          </div>
+          <div class="graph-hint">Drag background to pan · Scroll to zoom · Drag cards to move · Click any card to edit pathways</div>
+        </div>
+
+        <aside id="nodeInspector" class="inspector">
+          <div class="inspector-empty">Select a pathway node to inspect or edit its dialogue, branches, conditions, and effects.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: MUFFLED DOOR AUDIO LAB -->
+    <section id="tab-audio" class="tab-panel">
+      <div class="audio-grid">
+        <div class="card">
+          <h2>Muffled Night Door Audio Lab</h2>
+          <p class="muted">
+            Import any <code>.mp3</code>, <code>.wav</code>, or <code>.ogg</code> clip (arguing, whispering, humming, TV chatter).
+            Preview how it sounds muffled behind a thick wooden door as you walk up to it at night, then bake directly to a Unity-ready <strong>22050 Hz Mono 16-bit PCM WAV</strong> wired to <code>ARoomView.StartWhispering</code>.
+          </p>
+
+          <div class="row-actions">
+            <button id="btnAudioLoadFile" class="btn btn-primary">Import Audio File (.mp3 / .wav / .ogg)</button>
+            <button id="btnAudioLoadPack" class="btn">Load Pack's Current WAV</button>
+            <button id="btnAudioGenDemo" class="btn">Generate Demo Murmur</button>
+          </div>
+
+          <div class="waveform-box">
+            <canvas id="audioWaveform" width="840" height="150"></canvas>
+            <div id="audioStatusLine" class="mono muted">No audio loaded yet.</div>
+          </div>
+
+          <div class="playback-bar">
+            <button id="btnAudioPlay" class="btn btn-accent">Play Loop</button>
+            <button id="btnAudioStop" class="btn">Stop</button>
+            <div class="ab-toggle">
+              <button id="btnAudioModeWet" class="btn btn-primary">Behind Wooden Door (Muffled)</button>
+              <button id="btnAudioModeDry" class="btn">Raw Original</button>
+            </div>
+            <div class="distance-box">
+              <label>Walk Distance to Door: <strong id="lblDoorDist">0.5m</strong></label>
+              <input id="slDoorDist" type="range" min="0" max="6" step="0.1" value="0.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Door Acoustic Presets &amp; DSP Controls</h3>
+          <div class="preset-grid">
+            <button class="preset-btn active" data-preset="thick_wooden_door">Thick Wooden Door<small>Barely audible · 320 Hz</small></button>
+            <button class="preset-btn" data-preset="keyhole_whisper">Whispering Behind Door<small>Soft hiss · 480 Hz</small></button>
+            <button class="preset-btn" data-preset="thin_wall">Thin Hallway Wall<small>Muffled talk · 620 Hz</small></button>
+            <button class="preset-btn" data-preset="porch_outside">Outside Porch Wind<small>Distant band · 420 Hz</small></button>
+          </div>
+
+          <div class="slider-group">
+            <label>Low-Pass Cutoff (Muffle): <span id="valLowpass" class="mono">330 Hz</span></label>
+            <input id="slLowpass" type="range" min="160" max="1400" step="10" value="330" />
+          </div>
+          <div class="slider-group">
+            <label>Door Thickness (Filter Poles): <span id="valPoles" class="mono">6-pole (Thick Wood)</span></label>
+            <input id="slPoles" type="range" min="1" max="3" step="1" value="3" />
+          </div>
+          <div class="slider-group">
+            <label>Wooden Door Resonance (190 Hz): <span id="valRes" class="mono">+3 dB</span></label>
+            <input id="slRes" type="range" min="0" max="9" step="0.5" value="3" />
+          </div>
+          <div class="slider-group">
+            <label>Interior Room Echo Behind Door: <span id="valEcho" class="mono">24%</span></label>
+            <input id="slEcho" type="range" min="0" max="0.6" step="0.02" value="0.24" />
+          </div>
+          <div class="slider-group">
+            <label>Baked Output Loudness (Barely Audible): <span id="valGain" class="mono">38%</span></label>
+            <input id="slGain" type="range" min="0.08" max="1.0" step="0.02" value="0.38" />
+          </div>
+
+          <hr />
+          <h3>Night Trigger Settings (pack.json)</h3>
+          <label class="chk"><input type="checkbox" id="chkAudioEnabled" checked /> Enable 3D night door whispers for this pack</label>
+          <label class="chk"><input type="checkbox" id="chkAudioInside" checked /> Play from room door at night once guest(s) are inside</label>
+          <div class="field-row">
+            <label>Runtime Volume (Unity AudioSource):</label>
+            <input id="numAudioVol" type="number" min="0.05" max="1" step="0.05" value="0.42" />
+          </div>
+          <div class="field-row">
+            <label>Min Alive Guests in Room:</label>
+            <input id="numAudioMinGuests" type="number" min="1" max="4" step="1" value="1" />
+          </div>
+
+          <button id="btnAudioBake" class="btn btn-accent btn-wide">Bake Muffled Audio -> audio/door_muffled.wav</button>
+          <div id="audioBakeMsg" class="mono muted" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROOM & DOOR STAGE PLACER -->
+    <section id="tab-stage" class="tab-panel">
+      <div class="stage-layout">
+        <div class="stage-canvas-wrap">
+          <div class="graph-toolbar">
+            <div class="toolbar-group">
+              <label>Stage View:</label>
+              <select id="stageRoomSelect">
+                <option value="Door">Front Door Peephole (Real Porch + Peephole)</option>
+                <option value="BigRoom" selected>Living Room (BigRoom — Couch &amp; Armchair)</option>
+                <option value="Office">Office (Livingroom2 — Armchair &amp; Sofa)</option>
+                <option value="Kitchen">Kitchen (Table &amp; Chairs)</option>
+                <option value="Bathroom">Bathroom</option>
+                <option value="Pantry">Pantry / Utility Room</option>
+                <option value="Bedroom">Bedroom</option>
+              </select>
+              <label>State:</label>
+              <select id="stagePoseMode">
+                <option value="alive">Alive (Seated)</option>
+                <option value="dead">Dead (Corpse / Trash Bag)</option>
+              </select>
+              <span id="stageSourceBadge" class="badge-live">REAL GAME STAGE</span>
+            </div>
+            <div class="toolbar-group">
+              <button id="btnExtractStages" class="btn btn-primary" title="Extract real 1920x1080 room stages from your local NoImNotAHuman_Data">Refresh Game Stages</button>
+              <button id="btnSetGameFolder" class="btn" title="Locate No, I'm not a Human install folder">Set Game Folder</button>
+              <button id="btnStageTraceBg" class="btn">Custom Trace BG</button>
+              <button id="btnStageClearBg" class="btn">Clear Trace</button>
+              <input id="stageTraceInput" type="file" accept="image/*" style="display:none" />
+            </div>
+          </div>
+          <div class="stage-frame-host">
+            <canvas id="stageCanvas" width="960" height="540"></canvas>
+          </div>
+          <div class="mono muted" id="stageCoordsLine">Drag a character box to move · Drag bottom-right corner to resize · Writes exact Unity RectTransform normalized anchors.</div>
+        </div>
+
+        <aside id="stageInspector" class="inspector"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 4: CAST, COMBOS & SIGNS -->
+    <section id="tab-cast" class="tab-panel">
+      <div class="cast-scroll" id="castContainer"></div>
+    </section>
+
+    <!-- TAB 5: LIVE PLAYTEST SIMULATOR -->
+    <section id="tab-playtest" class="tab-panel">
+      <div class="playtest-layout">
+        <div class="playtest-controls card">
+          <h3>Simulation State</h3>
+          <div class="field-col">
+            <label>Entry Graph:</label>
+            <select id="ptGraphSelect"></select>
+          </div>
+          <div class="field-col">
+            <label>Active Combination:</label>
+            <select id="ptComboSelect"></select>
+          </div>
+          <div class="field-col">
+            <label>Daily Energy:</label>
+            <input id="ptEnergyInput" type="number" min="0" max="6" value="2" />
+          </div>
+          <button id="btnPtRestart" class="btn btn-primary btn-wide">Restart Playtest</button>
+          <hr />
+          <div class="mono stats-box" id="ptDebugState"></div>
+          <h4>Transcript Log</h4>
+          <div class="pt-log" id="ptLog"></div>
+        </div>
+
+        <div class="playtest-screen">
+          <div id="ptStage" class="pt-stage">
+            <img id="ptStageBg" class="pt-stage-bg hidden" alt="" />
+            <img id="ptPortrait" class="pt-portrait" alt="character" />
+            <img id="ptStageOverlay" class="pt-stage-overlay hidden" alt="" />
+            <div id="ptSignOverlay" class="pt-sign-overlay hidden">
+              <div class="pt-sign-card">
+                <div id="ptSignTitle" class="pt-sign-title">SIGN CLOSE-UP</div>
+                <div id="ptSignBody" class="pt-sign-body"></div>
+                <button id="btnPtCloseSign" class="btn btn-primary">Close Inspection (Click / Space)</button>
+              </div>
+            </div>
+            <div id="ptGunBadge" class="pt-gun-badge hidden">SHOTGUN AIMED (Gun.LoadGun)</div>
+            <div class="pt-dialog-col">
+              <div id="ptTextBox" class="pt-textbox">Click Restart Playtest to begin.</div>
+              <div id="ptChoices" class="pt-choices"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Validation Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Pack Validation</h3>
+        <button id="btnModalClose" class="btn">Close</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="graph.js"></script>
+  <script src="audio-lab.js"></script>
+  <script src="stage-placer.js"></script>
+  <script src="playtest.js"></script>
+</body>
+</html>

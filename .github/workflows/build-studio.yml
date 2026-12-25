@@ -1,0 +1,32 @@
+name: Build NINAH Scenario Studio (.exe)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-studio:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 6 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Build Shared Library
+        run: dotnet build src/NINAH.ScenarioKit.Shared/NINAH.ScenarioKit.Shared.csproj -c Release
+
+      - name: Publish NINAH-Scenario-Studio (.exe)
+        run: dotnet publish src/NINAH.ScenarioStudio/NINAH.ScenarioStudio.csproj -c Release -r win-x64 --no-self-contained
+
+      - name: Upload Studio Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NINAH-Scenario-Studio-win-x64
+          path: dist/NINAH-Scenario-Studio/

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "id": "michael_scott_example",
+  "name": "Michael Scott — Regional Manager (Example Pack)",
+  "author": "mrt",
+  "version": "1.0.0",
+  "description": "Single-character reference scenario demonstrating branching Human/Visitor pathways, single front-door sprite framing, seated Living Room placement, real visual sign inspections, shotgun execution, and muffled 3D night door audio.",
+  "defaultLanguage": "en",
+  "supportedLanguages": ["en", "tr"],
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe"
+  },
+  "trigger": {
+    "mode": "first_guest_night",
+    "night": 1,
+    "priority": 100,
+    "skipTutorialCharacters": true
+  },
+  "rules": {
+    "allowSplitAdmit": false,
+    "overnightSlaughterMinVisitors": 2,
+    "inspectionEnergyCost": 1,
+    "useRealShotgunVisual": true,
+    "useRealVisualSigns": true,
+    "singleDoorSpriteMode": true
+  },
+  "doorStage": {
+    "spritePath": "art/door_main.png",
+    "scale": 1.48,
+    "offsetX": 0,
+    "offsetY": -165
+  },
+  "nightDoorAudio": {
+    "enabled": true,
+    "clipPath": "audio/door_muffled.wav",
+    "volume": 0.42,
+    "playInsideRoomsAtNight": true,
+    "playAtFrontDoorBeforeAdmit": false,
+    "minAliveGuestsInRoom": 1,
+    "preset": "thick_wooden_door",
+    "lowpassHz": 330,
+    "echoMix": 0.24
+  }
+}

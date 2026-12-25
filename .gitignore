@@ -1,0 +1,19 @@
+# Build outputs
+bin/
+obj/
+dist/
+*.user
+*.suo
+*.vs/
+.vscode/
+
+# Local game installation path (NEVER commit proprietary game paths or DLLs)
+GameDir.local.props
+**/Il2CppAssemblies/
+**/MelonLoader/
+
+# Private / third-party scenario packs
+private_packs/
+*.ninahpack
+*.log
+*.bak

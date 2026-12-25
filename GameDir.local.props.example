@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Copy this file to GameDir.local.props and point it to your local "No, I'm not a Human" install folder -->
+    <GameDir>C:\Program Files (x86)\Steam\steamapps\common\No, I'm not a Human</GameDir>
+  </PropertyGroup>
+</Project>

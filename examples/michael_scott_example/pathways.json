@@ -1,0 +1,400 @@
+{
+  "graphs": {
+    "door": {
+      "id": "door",
+      "title": "Front Door — Michael Scott",
+      "context": "door",
+      "characterId": "michael",
+      "entryNodeId": "intro",
+      "nodes": [
+        {
+          "id": "intro",
+          "type": "dialogue",
+          "x": 40,
+          "y": 210,
+          "title": "Porch Greeting",
+          "speakerId": "michael",
+          "text": {
+            "en": "Hey there, neighbor! Tough night out here, huh? My Sebring died two blocks away—mind if I crash on your couch till sunrise?",
+            "tr": "Selam komşu! Dışarısı bayağı fena, di mi? Arabam iki sokak ötede bozuldu, sabaha kadar koltuğunda kalabilir miyim?"
+          },
+          "nextId": "door_hub"
+        },
+        {
+          "id": "door_hub",
+          "type": "choice",
+          "x": 330,
+          "y": 210,
+          "title": "Door Interrogation",
+          "options": [
+            {
+              "id": "ask_who",
+              "label": { "en": "Who are you?", "tr": "Kimsin sen?" },
+              "hideIfAsked": "who",
+              "nextId": "cond_who"
+            },
+            {
+              "id": "ask_mug",
+              "label": { "en": "Why are you carrying a coffee mug?", "tr": "Elinde neden kupa bardak var?" },
+              "hideIfAsked": "mug",
+              "nextId": "cond_mug"
+            },
+            {
+              "id": "ask_proof",
+              "label": { "en": "Prove you're not a Visitor.", "tr": "Ziyaretçi olmadığını kanıtla." },
+              "hideIfAsked": "proof",
+              "nextId": "cond_proof"
+            },
+            {
+              "id": "decide_open",
+              "label": { "en": "Decide (Let in / Turn away)...", "tr": "Karar ver (İçeri al / Kov)..." },
+              "nextId": "decide_hub"
+            }
+          ]
+        },
+        {
+          "id": "cond_who",
+          "type": "condition",
+          "x": 650,
+          "y": 40,
+          "title": "Check Visitor (Who)",
+          "condition": "isVisitor(\"michael\")",
+          "trueNextId": "who_visitor",
+          "falseNextId": "who_human"
+        },
+        {
+          "id": "who_human",
+          "type": "dialogue",
+          "x": 940,
+          "y": 0,
+          "title": "Human Intro",
+          "speakerId": "michael",
+          "text": {
+            "en": "Michael Gary Scott, Regional Manager of Dunder Mifflin Scranton. Well—former, I guess, since paper doesn't love solar apocalypses.",
+            "tr": "Michael Gary Scott, Dunder Mifflin Scranton Bölge Müdürü. Gerçi güneş felaketinde kâğıt işi pek yürümüyor."
+          },
+          "effects": [
+            { "type": "markAsked", "value": "who" },
+            { "type": "addTension", "value": "1" }
+          ],
+          "nextId": "door_hub"
+        },
+        {
+          "id": "who_visitor",
+          "type": "dialogue",
+          "x": 940,
+          "y": 120,
+          "title": "Visitor Intro",
+          "speakerId": "michael",
+          "text": {
+            "en": "I am Michael Scott, licensed Regional Human Manager. I manage paper and normal evening friendships. Please unlock the door.",
+            "tr": "Ben Michael Scott, lisanslı Bölge İnsan Müdürüyüm. Kâğıt ve normal akşam dostlukları yönetirim. Lütfen kapıyı aç."
+          },
+          "effects": [
+            { "type": "markAsked", "value": "who" },
+            { "type": "addTension", "value": "1" }
+          ],
+          "nextId": "door_hub"
+        },
+        {
+          "id": "cond_mug",
+          "type": "condition",
+          "x": 650,
+          "y": 240,
+          "title": "Check Visitor (Mug)",
+          "condition": "isVisitor(\"michael\")",
+          "trueNextId": "mug_visitor",
+          "falseNextId": "mug_human"
+        },
+        {
+          "id": "mug_human",
+          "type": "dialogue",
+          "x": 940,
+          "y": 240,
+          "title": "Human Mug Story",
+          "speakerId": "michael",
+          "text": {
+            "en": "Says 'World's Best Boss.' Found it at Spencer Gifts—bought it for myself because nobody else thought of it. Sentimental value!",
+            "tr": "Üstünde 'Dünyanın En İyi Patronu' yazıyor. Kendime aldım çünkü kimse akıl edemedi. Manevi değeri var!"
+          },
+          "effects": [
+            { "type": "markAsked", "value": "mug" },
+            { "type": "addTension", "value": "1" }
+          ],
+          "nextId": "door_hub"
+        },
+        {
+          "id": "mug_visitor",
+          "type": "dialogue",
+          "x": 940,
+          "y": 360,
+          "title": "Visitor Mug Story",
+          "speakerId": "michael",
+          "text": {
+            "en": "It is a standard ceramic cylinder containing warm liquid. Bosses hold these at all hours. Is it not reassuring?",
+            "tr": "İçinde sıcak sıvı bulunan standart bir seramik silindir. Patronlar bunu her saat taşır. Güven verici değil mi?"
+          },
+          "effects": [
+            { "type": "markAsked", "value": "mug" },
+            { "type": "addTension", "value": "1" }
+          ],
+          "nextId": "door_hub"
+        },
+        {
+          "id": "cond_proof",
+          "type": "condition",
+          "x": 650,
+          "y": 460,
+          "title": "Check Visitor (Proof)",
+          "condition": "isVisitor(\"michael\")",
+          "trueNextId": "proof_visitor",
+          "falseNextId": "proof_human"
+        },
+        {
+          "id": "proof_human",
+          "type": "dialogue",
+          "x": 940,
+          "y": 480,
+          "title": "Human Panic Improv",
+          "speakerId": "michael",
+          "text": {
+            "en": "Whoa, okay, harsh! Would a Visitor do improv right now? Freeze! Agent Michael Scarn! ...Please don't leave me out here, I hate the dark.",
+            "tr": "Ağır oldu bu! Ziyaretçi doğaçlama yapar mı? Kıpırdama, Ajan Michael Scarn! ...Lütfen dışarıda bırakma, karanlıktan nefret ederim."
+          },
+          "effects": [
+            { "type": "markAsked", "value": "proof" },
+            { "type": "addTension", "value": "2" }
+          ],
+          "nextId": "door_hub"
+        },
+        {
+          "id": "proof_visitor",
+          "type": "dialogue",
+          "x": 940,
+          "y": 600,
+          "title": "Visitor Calm Reply",
+          "speakerId": "michael",
+          "text": {
+            "en": "Understandable precaution. You may inspect my teeth and eyes once we are inside the warm living area.",
+            "tr": "Anlaşılır bir önlem. Sıcak oturma alanına geçince dişlerimi ve gözlerimi inceleyebilirsin."
+          },
+          "effects": [
+            { "type": "markAsked", "value": "proof" },
+            { "type": "addTension", "value": "2" }
+          ],
+          "nextId": "door_hub"
+        },
+        {
+          "id": "decide_hub",
+          "type": "choice",
+          "x": 330,
+          "y": 540,
+          "title": "Final Door Decision",
+          "options": [
+            {
+              "id": "opt_admit",
+              "label": { "en": "Fine, come inside.", "tr": "Tamam, geç içeri." },
+              "nextId": "admit_yes"
+            },
+            {
+              "id": "opt_refuse",
+              "label": { "en": "No way. Leave my porch.", "tr": "Olmaz. Git buradan." },
+              "nextId": "admit_no"
+            },
+            {
+              "id": "opt_back",
+              "label": { "en": "Wait—one more question.", "tr": "Dur—bir soru daha." },
+              "nextId": "door_hub"
+            }
+          ]
+        },
+        {
+          "id": "admit_yes",
+          "type": "admit",
+          "x": 650,
+          "y": 650,
+          "title": "Admit Michael",
+          "admitCharacterIds": ["*"],
+          "nextId": "admit_yes_line"
+        },
+        {
+          "id": "admit_yes_line",
+          "type": "dialogue",
+          "x": 940,
+          "y": 730,
+          "title": "Admitted Reply",
+          "speakerId": "michael",
+          "text": {
+            "en": "YES! Thank you! Dibs on the striped armchair—I'll be the best roommate you've ever had!",
+            "tr": "EVET! Sağ olasın! Çizgili koltuğu kaptım—hayatındaki en iyi ev arkadaşı olacağım!"
+          },
+          "nextId": "door_end"
+        },
+        {
+          "id": "admit_no",
+          "type": "admit",
+          "x": 650,
+          "y": 780,
+          "title": "Refuse Michael",
+          "admitCharacterIds": [],
+          "nextId": "admit_no_line"
+        },
+        {
+          "id": "admit_no_line",
+          "type": "dialogue",
+          "x": 940,
+          "y": 850,
+          "title": "Refused Reply",
+          "speakerId": "michael",
+          "text": {
+            "en": "Wow. Okay. You are literally being Toby right now. Fine, I'm leaving.",
+            "tr": "Vay be. Tam bir Toby gibi davranıyorsun şu an. İyi, gidiyorum."
+          },
+          "nextId": "door_end"
+        },
+        {
+          "id": "door_end",
+          "type": "end",
+          "x": 1240,
+          "y": 790,
+          "title": "End Door Scene"
+        }
+      ]
+    },
+    "room_michael": {
+      "id": "room_michael",
+      "title": "Living Room — Michael Scott",
+      "context": "room",
+      "characterId": "michael",
+      "entryNodeId": "r_cond_greet",
+      "nodes": [
+        {
+          "id": "r_cond_greet",
+          "type": "condition",
+          "x": 60,
+          "y": 170,
+          "title": "Greeting Branch",
+          "condition": "isVisitor(\"michael\")",
+          "trueNextId": "r_greet_v",
+          "falseNextId": "r_greet_h"
+        },
+        {
+          "id": "r_greet_h",
+          "type": "dialogue",
+          "x": 340,
+          "y": 80,
+          "title": "Human Greeting",
+          "speakerId": "michael",
+          "text": {
+            "en": "Morning, roomie! This armchair squeaks just like my old desk chair. Want to brainstorm apocalypse morale ideas?",
+            "tr": "Günaydın ev arkadaşım! Bu koltuk tam eski ofis sandalyem gibi gıcırdıyor. Kıyamet motivasyon toplantısı yapalım mı?"
+          },
+          "nextId": "r_menu"
+        },
+        {
+          "id": "r_greet_v",
+          "type": "dialogue",
+          "x": 340,
+          "y": 250,
+          "title": "Visitor Greeting",
+          "speakerId": "michael",
+          "text": {
+            "en": "Good morning, homeowner. I sat completely motionless all night so as not to disturb your sleep cycle.",
+            "tr": "Günaydın ev sahibi. Uyku döngünü bozmamak için bütün gece hiç kıpırdamadan oturdum."
+          },
+          "nextId": "r_menu"
+        },
+        {
+          "id": "r_menu",
+          "type": "choice",
+          "x": 640,
+          "y": 170,
+          "title": "Room Actions",
+          "options": [
+            {
+              "id": "rm_talk",
+              "label": { "en": "Talk about Scranton...", "tr": "Scranton hakkında konuş..." },
+              "nextId": "r_cond_scranton"
+            },
+            {
+              "id": "rm_inspect",
+              "label": { "en": "Inspect (Visual Signs — 1 Energy)", "tr": "Muayene et (Görsel Kontrol — 1 Enerji)" },
+              "nextId": "r_inspect"
+            },
+            {
+              "id": "rm_gun",
+              "label": { "en": "Raise Shotgun!", "tr": "Pompalıyı çıkar!" },
+              "nextId": "r_shotgun"
+            },
+            {
+              "id": "rm_leave",
+              "label": { "en": "Leave", "tr": "Ayrıl" },
+              "nextId": "r_end"
+            }
+          ]
+        },
+        {
+          "id": "r_cond_scranton",
+          "type": "condition",
+          "x": 940,
+          "y": 20,
+          "title": "Scranton Topic Check",
+          "condition": "isVisitor(\"michael\")",
+          "trueNextId": "r_scranton_v",
+          "falseNextId": "r_scranton_h"
+        },
+        {
+          "id": "r_scranton_h",
+          "type": "dialogue",
+          "x": 1230,
+          "y": -20,
+          "title": "Human Office Rant",
+          "speakerId": "michael",
+          "text": {
+            "en": "Dwight said he had a bunker with sixty pounds of beets and didn't even text me the address! Classic Dwight.",
+            "tr": "Dwight sığınağında otuz kilo pancar olduğunu söyledi ama adresi bana atmadı bile! Klasik Dwight."
+          },
+          "nextId": "r_menu"
+        },
+        {
+          "id": "r_scranton_v",
+          "type": "dialogue",
+          "x": 1230,
+          "y": 100,
+          "title": "Visitor Office Reply",
+          "speakerId": "michael",
+          "text": {
+            "en": "My coworkers were satisfactory human employees. We sold rectangle paper sheets until the sky brightened.",
+            "tr": "İş arkadaşlarım tatmin edici insan çalışanlardı. Gökyüzü parlayana kadar dikdörtgen kâğıt sattık."
+          },
+          "nextId": "r_menu"
+        },
+        {
+          "id": "r_inspect",
+          "type": "inspect_menu",
+          "x": 940,
+          "y": 200,
+          "title": "Real Visual Sign Inspection",
+          "targetCharacterId": "michael",
+          "nextId": "r_menu"
+        },
+        {
+          "id": "r_shotgun",
+          "type": "shotgun",
+          "x": 940,
+          "y": 320,
+          "title": "On-Screen Shotgun",
+          "targetCharacterId": "michael",
+          "falseNextId": "r_menu"
+        },
+        {
+          "id": "r_end",
+          "type": "end",
+          "x": 940,
+          "y": 430,
+          "title": "Leave Room"
+        }
+      ]
+    }
+  }
+}

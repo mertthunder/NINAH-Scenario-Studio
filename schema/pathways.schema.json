@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NINAH Scenario Pathway Graphs",
+  "type": "object",
+  "required": ["graphs"],
+  "properties": {
+    "graphs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "entryNodeId", "nodes"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "context": { "type": "string", "enum": ["door", "room"] },
+          "characterId": { "type": "string" },
+          "entryNodeId": { "type": "string" },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type"],
+              "properties": {
+                "id": { "type": "string" },
+                "type": {
+                  "type": "string",
+                  "enum": ["dialogue", "choice", "condition", "inspect_menu", "inspect_sign", "shotgun", "admit", "end"]
+                },
+                "x": { "type": "number" },
+                "y": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

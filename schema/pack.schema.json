@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NINAH Scenario Pack Manifest",
+  "type": "object",
+  "required": ["id", "name", "author", "version"],
+  "properties": {
+    "schemaVersion": { "type": "string", "default": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+    "name": { "type": "string" },
+    "author": { "type": "string" },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "defaultLanguage": { "type": "string", "default": "en" },
+    "supportedLanguages": { "type": "array", "items": { "type": "string" } },
+    "trigger": {
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["first_guest_night", "any_night_first_guest", "manual_f9"] },
+        "night": { "type": "integer", "minimum": 1 },
+        "priority": { "type": "integer" },
+        "skipTutorialCharacters": { "type": "boolean" }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "allowSplitAdmit": { "type": "boolean" },
+        "overnightSlaughterMinVisitors": { "type": "integer", "minimum": 1 },
+        "inspectionEnergyCost": { "type": "integer", "minimum": 0 },
+        "useRealShotgunVisual": { "type": "boolean" },
+        "useRealVisualSigns": { "type": "boolean" },
+        "singleDoorSpriteMode": { "type": "boolean" }
+      }
+    },
+    "doorStage": {
+      "type": "object",
+      "properties": {
+        "spritePath": { "type": "string" },
+        "scale": { "type": "number" },
+        "offsetX": { "type": "number" },
+        "offsetY": { "type": "number" }
+      }
+    },
+    "nightDoorAudio": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "clipPath": { "type": "string" },
+        "volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "playInsideRoomsAtNight": { "type": "boolean" },
+        "playAtFrontDoorBeforeAdmit": { "type": "boolean" },
+        "minAliveGuestsInRoom": { "type": "integer", "minimum": 1 },
+        "preset": { "type": "string" },
+        "lowpassHz": { "type": "number" },
+        "echoMix": { "type": "number" }
+      }
+    }
+  }
+}
